@@ -5,7 +5,10 @@
 const TAU = Math.PI * 2
 const rand = (a, b) => a + Math.random() * (b - a)
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x)
-const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+// smootherstep: нулевые скорость и ускорение на концах — точки мягко трогаются и мягко садятся
+const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10)
+// Каждая точка летит DUR доли фазы; старт точек растянут по высоте фигуры (задержка до DMAX)
+const DUR = 0.85, DMAX = 0.66
 
 /* ───────── геометрия ───────── */
 
@@ -307,7 +310,8 @@ function earth(M) {
 
 /* ───────── сценарий прокрутки ───────── */
 
-const LEAD = 0.12, ASM = 1, HOLD = 0.45, SCAT = 0.75, LAST_HOLD = 0.35
+// Длины фаз в условных единицах прокрутки: сборка, пауза в собранном виде, распад
+const LEAD = 0.12, ASM = 1.2, HOLD = 1.2, SCAT = 0.9, LAST_HOLD = 0.6
 const TOTAL = LEAD + 3 * (ASM + HOLD + SCAT) + ASM + LAST_HOLD
 function timeline(p) {
   let u = p * TOTAL - LEAD
@@ -395,7 +399,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     const t = now / 1000
-    Ps += (progress() - Ps) * Math.min(1, dt * 5)
+    Ps += (progress() - Ps) * Math.min(1, dt * 2.6) // инерция прокрутки
     mx += (tmx - mx) * Math.min(1, dt * 3)
     my += (tmy - my) * Math.min(1, dt * 3)
 
@@ -430,7 +434,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
         const d = S.DL[i]
         if (tl.ph === 1) k = 1
         else {
-          const e = ease(clamp01((tl.v * 1.4 - d) / 0.6))
+          const e = ease(clamp01((tl.v * (DMAX + DUR) - d) / DUR))
           k = tl.ph === 0 ? e : 1 - e
         }
         sumK += k
