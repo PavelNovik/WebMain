@@ -9,11 +9,36 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const burger = useRef(null)
 
+  const [active, setActive] = useState(null)
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    onScroll()
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const y = window.scrollY
+      setScrolled(y > 20)
+      // Активен последний раздел, чей верх поднялся выше линии на трети экрана.
+      // У самого низа страницы — последний пункт (контакты могут не дотянуться до линии).
+      const line = y + window.innerHeight * 0.35
+      const atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 4
+      let current = null
+      for (const id of navIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top + y <= line) current = id
+      }
+      setActive(atBottom ? navIds[navIds.length - 1] : current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // Мобильное меню: блокируем прокрутку, закрываем по Esc и возвращаем фокус на кнопку
@@ -50,7 +75,14 @@ export default function Header() {
           <ul className="nav__list">
             {navIds.map((id, i) => (
               <li key={id}>
-                <a href={`#${id}`} onClick={close}>{t.nav.items[i]}</a>
+                <a
+                  href={`#${id}`}
+                  onClick={close}
+                  className={active === id ? 'is-active' : undefined}
+                  aria-current={active === id ? 'location' : undefined}
+                >
+                  {t.nav.items[i]}
+                </a>
               </li>
             ))}
           </ul>

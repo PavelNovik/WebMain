@@ -224,10 +224,28 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 24px;
 }
 .nav a:not(.btn) {
+  position: relative;
   color: var(--muted);
   transition: color 0.2s;
 }
 .nav a:not(.btn):hover { color: var(--text); }
+
+/* Текущий раздел: светлый текст и градиентная черта под пунктом */
+.nav__list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+  box-shadow: 0 0 12px rgba(124, 92, 255, 0.7);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+.nav__list a.is-active { color: var(--text); }
+.nav__list a.is-active::after { transform: scaleX(1); }
 
 .burger {
   display: none;
@@ -318,6 +336,18 @@ button, input, textarea { font: inherit; color: inherit; }
     border-bottom: 1px solid var(--border);
     color: var(--text);
   }
+  /* в мобильном меню — черта слева и акцентный цвет */
+  .nav__list a::after {
+    left: calc(-1 * var(--gutter));
+    right: auto;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    height: auto;
+    transform: scaleY(0);
+  }
+  .nav__list a.is-active { color: var(--accent-2); }
+  .nav__list a.is-active::after { transform: scaleY(1); }
   .nav__cta { margin-top: 20px; padding: 16px; font-size: 17px; }
   .is-open .nav {
     opacity: 1;
