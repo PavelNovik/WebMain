@@ -150,7 +150,7 @@ export default function ScrollBackground() {
     <div className="bg" aria-hidden="true">
       <div className="bg__layer" ref={layer}>
         <div className="bg__fallback" />
-        <canvas ref={canvas} className={`bg__frames ${ready ? 'is-ready' : ''}`} />
+        <canvas ref={canvas} className={`bg__frames bg__frames--${set || 'desktop'} ${ready ? 'is-ready' : ''}`} />
       </div>
       <div className="bg__overlay" />
       <div className="bg__grain" />

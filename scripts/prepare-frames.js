@@ -15,8 +15,15 @@ const input = process.argv[2] || 'video-src/apple-tree.mp4'
 const FRAMES = 32
 const QUALITY = 50
 const DESKTOP_MAX_WIDTH = 1440
-const MOBILE_ASPECT = 0.9 // ширина/высота мобильного кадра
-const MOBILE_HEIGHT = 720
+// Мобильный кадр — вертикальный: сверху небо (размытый чистый уголок неба из того же кадра,
+// поэтому цвет меняется вместе с рассветом), ниже уменьшенное видео, под ним полоса травы
+// (полоска травы из низа кадра, чередуется с зеркальной копией — без швов). Полоса уходит
+// за нижний край экрана (фон чуть больше экрана из-за параллакса), а дерево с землёй видно.
+const MOBILE_WIDTH = 600
+const MOBILE_HEIGHT = 1200
+const MOBILE_TREE = 0.5 // доля высоты мобильного кадра под видео: меньше — дерево мельче
+const MOBILE_GROUND = 0.16 // доля высоты под полосу травы: больше — дерево выше на экране
+const MOBILE_FEATHER = 90 // px плавного перехода от неба к видео
 const outRoot = 'public/frames'
 const manifestPath = 'src/generated/frames.json'
 
@@ -37,16 +44,39 @@ const fps = `fps=${FRAMES / duration}`
 
 const dWidth = Math.min(width, DESKTOP_MAX_WIDTH)
 const dHeight = even((height * dWidth) / width)
-const cropW = Math.min(width, even(height * MOBILE_ASPECT))
-const mHeight = Math.min(height, MOBILE_HEIGHT)
-const mWidth = even((cropW * mHeight) / height)
+const treeH = even(MOBILE_HEIGHT * MOBILE_TREE)
+const cropW = Math.min(width, even((MOBILE_WIDTH * height) / treeH)) // центральная часть видео
+const sky = [
+  `[s]crop=iw*0.1:ih*0.2:0:0`, // левый верхний угол исходника — чистое небо
+  `scale=${MOBILE_WIDTH}:${MOBILE_HEIGHT}`,
+  `gblur=sigma=40[bg]`,
+].join(',')
+const tree = [
+  `[c]crop=${cropW}:ih:(iw-${cropW})/2:0`,
+  `scale=${MOBILE_WIDTH}:${treeH}:flags=lanczos`,
+  `format=rgba`,
+  `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*min(1,Y/${MOBILE_FEATHER})'[fg]`,
+].join(',')
+// трава: 4 полоски чистого луга из левого нижнего угла исходника (без корней и теней дерева) —
+// оригинал и зеркальная копия по очереди
+const grassH = even((MOBILE_HEIGHT * MOBILE_GROUND) / 4)
+const groundH = grassH * 4
+const ground = [
+  `[g]crop=iw*0.35:ih*0.07:0:ih*0.93,scale=${MOBILE_WIDTH}:${grassH}:flags=lanczos,split[ga][gb]`,
+  `[ga]vflip,split[f1][f2]`,
+  `[gb]split[o1][o2]`,
+  `[f1][o1][f2][o2]vstack=inputs=4[ground]`,
+].join(';')
+const treeY = MOBILE_HEIGHT - groundH - treeH
 
 const sets = {
   desktop: { vf: `${fps},scale=${dWidth}:${dHeight}:flags=lanczos`, width: dWidth, height: dHeight },
   mobile: {
-    vf: `${fps},crop=${cropW}:ih:(iw-${cropW})/2:0,scale=${mWidth}:${mHeight}:flags=lanczos`,
-    width: mWidth,
-    height: mHeight,
+    vf:
+      `${fps},split=3[s][c][g];${sky};${tree};${ground};` +
+      `[bg][fg]overlay=0:${treeY}[m1];[m1][ground]overlay=0:${MOBILE_HEIGHT - groundH},format=yuv420p`,
+    width: MOBILE_WIDTH,
+    height: MOBILE_HEIGHT,
   },
 }
 

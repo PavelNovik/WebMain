@@ -106,6 +106,8 @@ button, input, textarea { font: inherit; color: inherit; }
   transition: opacity 1.2s var(--ease);
 }
 .bg__frames.is-ready { opacity: 1; }
+/* мобильный кадр: дерево внизу, небо сверху — при обрезке (планшеты) жертвуем небом */
+.bg__frames--mobile { object-position: 50% 100%; }
 
 .bg__overlay {
   position: absolute;
