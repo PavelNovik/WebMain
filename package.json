@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.js",
-    "preview": "vite preview",
-    "frames": "node scripts/prepare-frames.js"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.1.0",
@@ -15,7 +14,6 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
-    "ffmpeg-static": "^5.3.0",
     "vite": "^7.1.0"
   }
 }
