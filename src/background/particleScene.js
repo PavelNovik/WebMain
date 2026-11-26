@@ -313,6 +313,19 @@ function earth(M) {
 // Длины фаз в условных единицах прокрутки: сборка, пауза в собранном виде, распад
 const LEAD = 0.12, ASM = 1.2, HOLD = 1.2, SCAT = 0.9, LAST_HOLD = 0.6
 const TOTAL = LEAD + 3 * (ASM + HOLD + SCAT) + ASM + LAST_HOLD
+
+// Ключевые точки сценария как доли 0..1 — по ним фон привязывается к разделам страницы.
+// assembled[i] — фигура i полностью собрана, released[i] — начинает рассыпаться.
+export const STORY = (() => {
+  const assembled = [], released = []
+  for (let s = 0; s < 4; s++) {
+    const a = LEAD + s * (ASM + HOLD + SCAT) + ASM
+    assembled.push(a / TOTAL)
+    released.push((a + (s === 3 ? LAST_HOLD : HOLD)) / TOTAL)
+  }
+  return { start: LEAD / TOTAL, assembled, released }
+})()
+
 function timeline(p) {
   let u = p * TOTAL - LEAD
   if (u < 0) return { s: 0, ph: 0, v: 0 }

@@ -497,8 +497,8 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(3px) saturate(120%);
+  -webkit-backdrop-filter: blur(3px) saturate(120%);
   transition: border-color 0.3s, transform 0.4s var(--ease), background 0.3s;
 }
 .card:hover {
@@ -652,8 +652,8 @@ button, input, textarea { font: inherit; color: inherit; }
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 .work__preview {
   aspect-ratio: 4 / 3;
@@ -793,8 +793,8 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 .contact__links span { color: var(--muted); font-size: 13px; }
 .contact__links a { font-weight: 700; font-size: 18px; word-break: break-all; }
@@ -883,9 +883,9 @@ button, input, textarea { font: inherit; color: inherit; }
 .footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
-  background: rgba(7, 7, 13, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(7, 7, 13, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   color: var(--muted);
   font-size: 14px;
 }
