@@ -21,4 +21,5 @@
   --gutter: clamp(16px, 4vw, 32px);
   --header-h: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --progress: 0; /* доля прокрученной страницы, задаёт Header.jsx */
 }

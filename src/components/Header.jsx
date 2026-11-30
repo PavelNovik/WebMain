@@ -17,6 +17,9 @@ export default function Header() {
       raf = 0
       const y = window.scrollY
       setScrolled(y > 20)
+      // доля прокрученной страницы — для полосы прогресса под шапкой
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      document.documentElement.style.setProperty('--progress', (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4))
       // Активен последний раздел, чей верх поднялся выше линии на трети экрана.
       // У самого низа страницы — последний пункт (контакты могут не дотянуться до линии).
       const line = y + window.innerHeight * 0.35
@@ -34,10 +37,12 @@ export default function Header() {
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+    window.addEventListener('load', onScroll) // высота страницы меняется после загрузки картинок
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.removeEventListener('load', onScroll)
     }
   }, [])
 
@@ -66,6 +71,7 @@ export default function Header() {
 
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="header__progress" aria-hidden="true" />
       <div className="container header__inner">
         <a href="#top" className="logo" onClick={close} aria-label={`${studio.name} — ${t.nav.home}`}>
           <span className="logo__mark" aria-hidden="true">{studio.logoMark}</span>
