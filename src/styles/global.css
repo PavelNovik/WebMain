@@ -33,7 +33,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 img, video { display: block; max-width: 100%; }
 button, input, textarea { font: inherit; color: inherit; }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--ink); }
 
 :focus-visible {
   outline: 2px solid var(--accent-2);
@@ -82,9 +82,9 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .bg__fallback {
   background:
-    radial-gradient(60% 50% at 20% 25%, rgba(124, 92, 255, 0.45), transparent 70%),
-    radial-gradient(50% 45% at 80% 30%, rgba(34, 211, 238, 0.28), transparent 70%),
-    radial-gradient(55% 50% at 60% 85%, rgba(255, 79, 163, 0.25), transparent 70%),
+    radial-gradient(60% 50% at 20% 25%, rgba(167, 139, 250, 0.45), transparent 70%),
+    radial-gradient(50% 45% at 80% 30%, rgba(66, 232, 213, 0.28), transparent 70%),
+    radial-gradient(55% 50% at 60% 85%, rgba(229, 106, 69, 0.25), transparent 70%),
     var(--bg);
   animation: drift 22s ease-in-out infinite alternate;
 }
@@ -113,8 +113,8 @@ button, input, textarea { font: inherit; color: inherit; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 7, 13, 0.55) 0%, rgba(7, 7, 13, 0.68) 45%, rgba(7, 7, 13, 0.88) 100%),
-    radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(7, 7, 13, 0.6) 100%);
+    linear-gradient(180deg, rgba(16, 16, 16, 0.55) 0%, rgba(16, 16, 16, 0.68) 45%, rgba(16, 16, 16, 0.88) 100%),
+    radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(16, 16, 16, 0.6) 100%);
 }
 
 .bg__grain {
@@ -136,15 +136,15 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 0;
   border-radius: 999px;
   background: var(--gradient);
-  color: #fff;
+  color: var(--ink);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 30px -10px rgba(124, 92, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(167, 139, 250, 0.7);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s;
 }
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 36px -10px rgba(124, 92, 255, 0.9);
+  box-shadow: 0 16px 36px -10px rgba(167, 139, 250, 0.9);
 }
 .btn--ghost {
   background: rgba(255, 255, 255, 0.06);
@@ -178,7 +178,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .header.is-scrolled,
 .header.is-open {
-  background: rgba(7, 7, 13, 0.7);
+  background: rgba(16, 16, 16, 0.7);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-color: var(--border);
@@ -200,15 +200,51 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: 18px;
   white-space: nowrap;
 }
-.logo__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--gradient);
-  font-size: 16px;
+.logo-mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: visible;
 }
+.logo-mark path {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.logo-mark__loop {
+  stroke: var(--stage);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--stage) 60%, transparent));
+}
+.logo__word {
+  display: grid;
+  line-height: 1;
+}
+.logo__name { font-size: 19px; letter-spacing: 0.02em; }
+.logo__sub {
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* полоса прочитанного под шапкой — цвета этапа */
+.header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--stage));
+  transform: scaleX(var(--progress));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.header.is-scrolled .header__progress { opacity: 1; }
 
 .nav {
   display: flex;
@@ -282,7 +318,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .lang a:hover { color: var(--text); }
 .lang a.is-active {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 
 @media (max-width: 1100px) {
@@ -306,7 +342,7 @@ button, input, textarea { font: inherit; color: inherit; }
     padding: 24px var(--gutter);
     margin-left: 0;
     overflow-y: auto;
-    background: rgba(7, 7, 13, 0.97);
+    background: rgba(16, 16, 16, 0.97);
     font-size: 22px;
     opacity: 0;
     visibility: hidden;
@@ -328,7 +364,8 @@ button, input, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 420px) {
   .logo { font-size: 16px; gap: 8px; }
-  .logo__mark { width: 30px; height: 30px; }
+  .logo-mark { width: 34px; height: 34px; }
+  .logo__name { font-size: 17px; }
   .header__tools { gap: 8px; }
   .lang a { min-width: 34px; padding: 0 4px; }
 }
@@ -456,7 +493,8 @@ button, input, textarea { font: inherit; color: inherit; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--stage);
+  transition: color 0.4s;
 }
 
 /* декоративные светящиеся «сферы» с собственным параллаксом */
@@ -473,7 +511,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .orb--violet { background: var(--accent); top: 10%; right: -10%; }
 .orb--cyan { background: var(--accent-2); top: 30%; left: -15%; opacity: 0.22; }
-.orb--pink { background: var(--accent-3); bottom: 0; right: -5%; opacity: 0.25; }
+.orb--pink { background: var(--stage); bottom: 0; right: -5%; opacity: 0.25; }
 
 .grid {
   display: grid;
@@ -515,7 +553,7 @@ button, input, textarea { font: inherit; color: inherit; }
   height: 52px;
   margin-bottom: 22px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(124, 92, 255, 0.3), rgba(34, 211, 238, 0.18));
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.3), rgba(66, 232, 213, 0.18));
   border: 1px solid var(--border-strong);
   font-size: 24px;
   font-weight: 800;
@@ -543,10 +581,11 @@ button, input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
 }
 .price--featured {
-  border-color: rgba(124, 92, 255, 0.6);
-  background: linear-gradient(180deg, rgba(124, 92, 255, 0.22), var(--surface) 60%);
+  border-color: rgba(167, 139, 250, 0.6);
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.22), var(--surface) 60%);
 }
 .price__tag {
+  color: var(--ink);
   position: absolute;
   top: -13px;
   left: 28px;
@@ -632,7 +671,7 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--bg);
   border: 2px solid var(--accent);
   font-weight: 800;
-  box-shadow: 0 0 20px rgba(124, 92, 255, 0.5);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
 }
 .timeline__card { padding: 24px 26px; }
 .timeline__day {
@@ -760,7 +799,7 @@ button, input, textarea { font: inherit; color: inherit; }
   gap: 6px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(7, 7, 13, 0.75);
+  background: rgba(16, 16, 16, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-strong);
@@ -771,7 +810,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .work--live:hover .work__visit,
 .work--live:focus-within .work__visit {
   background: var(--accent);
-  color: var(--accent-ink, #07070d); /* для тёмных акцентов задайте ink в config.js */
+  color: var(--accent-ink, #101010); /* для тёмных акцентов задайте ink в config.js */
   transform: translateY(-2px);
 }
 
@@ -837,7 +876,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .field textarea:focus {
   border-color: var(--accent);
   background: rgba(0, 0, 0, 0.35);
-  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.35);
 }
 .field.has-error input { border-color: var(--danger); }
 .field small { color: var(--danger); font-size: 13px; }
@@ -854,10 +893,10 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .chip:hover { background: rgba(255, 255, 255, 0.06); }
-.chip.is-active { background: var(--accent); border-color: var(--accent); }
+.chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .chip:has(input:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-.form__note { font-size: 12px; color: #8e8ea6; text-align: center; }
+.form__note { font-size: 12px; color: #9a9aa2; text-align: center; }
 
 .form__success {
   display: grid;
@@ -867,6 +906,7 @@ button, input, textarea { font: inherit; color: inherit; }
   text-align: center;
 }
 .form__success-icon {
+  color: var(--ink);
   display: grid;
   place-items: center;
   width: 64px;
@@ -883,7 +923,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
-  background: rgba(7, 7, 13, 0.6);
+  background: rgba(16, 16, 16, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--muted);
@@ -962,7 +1002,7 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: 12px 20px;
   border-radius: var(--radius-sm);
   background: #fff;
-  color: #07070d;
+  color: #101010;
   font-weight: 700;
 }
 /* прячем, пока не получит фокус с клавиатуры (сдвиг за край экрана на iOS 26 виден) */
@@ -1130,6 +1170,8 @@ main:focus { outline: none; }
 .switch input:checked + .switch__track::after { transform: translateX(20px); }
 .switch input:focus-visible + .switch__track { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
+.footer__brand { display: flex; align-items: center; gap: 10px; }
+.footer__brand .logo-mark { width: 28px; height: 28px; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 20px; }
 
 /* ───────── Высокая контрастность (Windows) ───────── */
@@ -1156,5 +1198,5 @@ main:focus { outline: none; }
 .hero__stats,
 .section-head,
 .contact__intro > .section-head {
-  text-shadow: 0 1px 12px rgba(7, 7, 13, 0.85);
+  text-shadow: 0 1px 12px rgba(16, 16, 16, 0.85);
 }

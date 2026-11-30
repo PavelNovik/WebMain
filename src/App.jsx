@@ -11,12 +11,14 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import CookieConsent from './components/CookieConsent.jsx'
 import { useReveal } from './hooks/useReveal.js'
+import { useScrollAccent } from './hooks/useScrollAccent.js'
 import { LangProvider, langFromPath, langPath, useLang } from './i18n/index.jsx'
 import { applyHead } from './seo.js'
 
 export default function App({ initialLang }) {
   const [lang, setLangState] = useState(initialLang)
   useReveal(lang)
+  useScrollAccent()
 
   // Смена языка без перезагрузки: меняем URL (/, /en/, /uk/) и <head>
   const setLang = useCallback((next) => {

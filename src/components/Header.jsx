@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { navIds, studio } from '../config.js'
 import { useLang } from '../i18n/index.jsx'
 import LangSwitcher from './LangSwitcher.jsx'
+import Logo from './Logo.jsx'
 
 export default function Header() {
   const { t } = useLang()
@@ -41,10 +42,10 @@ export default function Header() {
 
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="header__progress" aria-hidden="true" />
       <div className="container header__inner">
         <a href="#top" className="logo" onClick={close} aria-label={`${studio.name} — ${t.nav.home}`}>
-          <span className="logo__mark" aria-hidden="true">{studio.logoMark}</span>
-          <span aria-hidden="true">{studio.name}</span>
+          <Logo />
         </a>
         <nav className="nav" id="site-nav" aria-label={t.nav.label}>
           <ul className="nav__list">

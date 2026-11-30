@@ -1,16 +1,22 @@
 :root {
-  --bg: #07070d;
-  --surface: rgba(18, 18, 30, 0.55);
-  --surface-strong: rgba(24, 24, 40, 0.78);
+  /* Палитра бренда «04 Cyber Future» */
+  --bg: #101010;
+  --surface: rgba(22, 22, 24, 0.55);
+  --surface-strong: rgba(26, 26, 30, 0.78);
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
-  --text: #f3f3f8;
-  --muted: #a3a3b8;
-  --accent: #7c5cff;
-  --accent-2: #22d3ee;
-  --accent-3: #ff4fa3;
+  --text: #f5f5f5;
+  --muted: #a6a6ae;
+  --ink: #101010; /* текст на светлых акцентах (кнопки, бейджи) — контраст 7:1+ */
+  --accent: #a78bfa;
+  --accent-2: #42e8d5;
+  --accent-3: #e56a45;
   --gradient: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
   --danger: #ff6b81;
+  /* Цвет этапа: меняется по мере прокрутки (src/hooks/useScrollAccent.js, этапы — config.js).
+     Здесь — цвет первого экрана, он же значение без JavaScript. */
+  --stage: #e56a45;
+  --progress: 0;
 
   --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Unbounded', var(--font);

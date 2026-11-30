@@ -1,4 +1,5 @@
 import { studio } from '../config.js'
+import { LogoMark } from './Logo.jsx'
 import { useLang } from '../i18n/index.jsx'
 import { openCookieSettings } from './CookieConsent.jsx'
 
@@ -7,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <p>© {new Date().getFullYear()} {studio.name}</p>
+        <p className="footer__brand"><LogoMark />© {new Date().getFullYear()} {studio.name}</p>
         <p>{t.meta.tagline}</p>
         <div className="footer__links">
           <button type="button" className="link-btn" onClick={openCookieSettings}>

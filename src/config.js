@@ -2,7 +2,6 @@
 
 export const studio = {
   name: 'N314 Studio',
-  logoMark: 'N',
   // Боевой адрес сайта — нужен для canonical, sitemap, hreflang и разметки Schema.org.
   // Поменяйте здесь, когда появится свой домен (или задайте SITE_URL в Vercel).
   siteUrl: __SITE_URL__ || 'https://n314-studio.vercel.app',
@@ -69,3 +68,13 @@ export const portfolio = [
 ]
 
 export const navIds = ['advantages', 'services', 'process', 'portfolio', 'faq', 'contact']
+
+// Цвет этапа (--stage) по мере прокрутки: в шапке, знаке логотипа, подписях разделов.
+// Этап полностью «включается», когда верх раздела доходит до середины экрана,
+// между этапами цвет плавно перетекает. Главная кнопка и форма знака не меняются.
+export const stages = [
+  { section: 'top', color: '#e56a45' }, // рассвет — оранжевый (палитра 03)
+  { section: 'advantages', color: '#537cff' }, // день, листва — синий (палитра 02)
+  { section: 'process', color: '#a78bfa' }, // цветение — фиолетовый (палитра 04)
+  { section: 'faq', color: '#42e8d5' }, // плоды — бирюзовый (палитра 04)
+]
