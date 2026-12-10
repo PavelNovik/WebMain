@@ -13,14 +13,15 @@ export const studio = {
   country: 'PL',
 }
 
-// Фон — облако точек, которое скроллом собирается в ракету, космонавта, МКС и Землю.
+// Фон — облако точек: при загрузке собрано в логотип, дальше скроллом — в ракету, космонавта, МКС и Землю.
 // Сама сцена — src/background/particleScene.js.
 // Каждая фигура привязана к разделам: [id раздела, доля раздела], где 0 — верх раздела
 // у верхнего края экрана, 1 — его низ там же. «Портфолио» с непрозрачными скриншотами
 // намеренно отдано под переход между МКС и Землёй.
 export const background = {
   figures: [
-    { assembled: ['top', 0.7], released: ['advantages', 0.6] }, // ракета
+    { assembled: ['top', 0], released: ['top', 0.08] }, // логотип — собран уже при загрузке
+    { assembled: ['top', 0.85], released: ['advantages', 0.6] }, // ракета
     { assembled: ['services', 0.4], released: ['services', 0.95] }, // космонавт
     { assembled: ['process', 0.4], released: ['process', 0.95] }, // МКС
     { assembled: ['faq', 0.1], released: ['contact', 0.6] }, // Земля

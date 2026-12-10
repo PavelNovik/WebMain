@@ -1,5 +1,5 @@
-// Фон из точек: облако частиц, которое при прокрутке по очереди собирается
-// в ракету → космонавта → МКС → вращающуюся Землю, рассыпаясь между фигурами.
+// Фон из точек: при загрузке облако частиц собирается в логотип студии, а при прокрутке
+// по очереди — в ракету → космонавта → МКС → вращающуюся Землю, рассыпаясь между фигурами.
 // Чистый canvas 2D, без зависимостей. createParticleScene() возвращает функцию остановки.
 
 const TAU = Math.PI * 2
@@ -308,37 +308,100 @@ function earth(M) {
   return makeShape(M, list, 1.35, 1.35)
 }
 
+// Эмблема студии (контуры — public/brand/logo-icon.svg, окно 40 56 400 400):
+// растеризуем кольцо и буквы на скрытом холсте и берём точки из закрашенных пикселей.
+// kind 7 — «табличка»: всегда развёрнута к зрителю и лишь слегка покачивается.
+function logo(M) {
+  const R = 220
+  const raster = (draw) => {
+    const c = document.createElement('canvas')
+    c.width = c.height = R
+    const g = c.getContext('2d')
+    g.scale(R / 400, R / 400)
+    g.translate(-40, -56)
+    draw(g)
+    const px = g.getImageData(0, 0, R, R).data
+    const out = []
+    for (let i = 0; i < R * R; i++) if (px[i * 4 + 3] > 120) out.push(i)
+    return out
+  }
+  const ring = raster((g) => {
+    g.lineWidth = 30
+    g.stroke(new Path2D('M 406.7 178.2 A 184 184 0 1 0 406.7 333.8'))
+  })
+  const ink = raster((g) => {
+    g.fill(new Path2D('M 146 334 V 178 H 176 L 266 290 V 178 H 296 V 334 H 266 L 176 222 V 334 Z'))
+    g.font = '800 62px Manrope, system-ui, sans-serif'
+    g.fillText('3.14', 318, 276)
+    g.lineWidth = 5
+    g.strokeText('3.14', 318, 276)
+  })
+  const list = []
+  const nRing = Math.round((M * ring.length) / (ring.length + ink.length * 1.7))
+  const DZ = 0.07
+  for (let n = 0; n < M; n++) {
+    const isRing = n < nRing
+    const src = isRing ? ring : ink
+    const p = src[(Math.random() * src.length) | 0]
+    const x = ((p % R) + Math.random()) / R * 2 - 1
+    const y = 1 - (((p / R) | 0) + Math.random()) / R * 2
+    // лицевая и тыльная грани плюс немного точек в толще — чтобы при покачивании был объём
+    const e = Math.random()
+    const z = e < 0.42 ? DZ : e < 0.84 ? -DZ : rand(-DZ, DZ)
+    const nz = e < 0.42 ? 1 : e < 0.84 ? -1 : 0
+    let col
+    if (isRing) {
+      const f = clamp01((x - y + 1.6) / 3.2)
+      col = [124 + (34 - 124) * f, 92 + (211 - 92) * f, 255 + (238 - 255) * f]
+    } else col = [243, 243, 248]
+    list.push({ x, y, z, nx: 0, ny: 0, nz: nz || (Math.random() < 0.5 ? 1 : -1), col, kind: 7, st: isRing ? rand(1.8, 2.7) : rand(2.0, 2.9) })
+  }
+  return makeShape(M, list, 1.45, 1.45)
+}
+
 /* ───────── сценарий прокрутки ───────── */
 
-// Длины фаз в условных единицах прокрутки: сборка, пауза в собранном виде, распад
-const LEAD = 0.12, ASM = 1.2, HOLD = 1.2, SCAT = 0.9, LAST_HOLD = 0.6
-const TOTAL = LEAD + 3 * (ASM + HOLD + SCAT) + ASM + LAST_HOLD
+// Длины фаз в условных единицах прокрутки: сборка, пауза в собранном виде, распад.
+// Логотип (фигура 0) уже собран при загрузке страницы — у него есть только пауза и распад.
+const ASM = 1.2, HOLD = 1.2, SCAT = 0.9, LAST_HOLD = 0.6, LOGO_HOLD = 0.4
+const FIGURES = 5
+const PLAN = (() => {
+  const plan = [{ s: 0, ph: 1, len: LOGO_HOLD }, { s: 0, ph: 2, len: SCAT }]
+  for (let s = 1; s < FIGURES; s++) {
+    const last = s === FIGURES - 1
+    plan.push({ s, ph: 0, len: ASM }, { s, ph: 1, len: last ? LAST_HOLD : HOLD })
+    if (!last) plan.push({ s, ph: 2, len: SCAT })
+  }
+  return plan
+})()
+const TOTAL = PLAN.reduce((sum, p) => sum + p.len, 0)
 
 // Ключевые точки сценария как доли 0..1 — по ним фон привязывается к разделам страницы.
 // assembled[i] — фигура i полностью собрана, released[i] — начинает рассыпаться.
 export const STORY = (() => {
   const assembled = [], released = []
-  for (let s = 0; s < 4; s++) {
-    const a = LEAD + s * (ASM + HOLD + SCAT) + ASM
-    assembled.push(a / TOTAL)
-    released.push((a + (s === 3 ? LAST_HOLD : HOLD)) / TOTAL)
+  let u = 0
+  for (const p of PLAN) {
+    if (p.ph === 1) {
+      assembled.push(u / TOTAL)
+      released.push((u + p.len) / TOTAL)
+    }
+    u += p.len
   }
-  return { start: LEAD / TOTAL, assembled, released }
+  return { start: 0, assembled, released }
 })()
 
 function timeline(p) {
-  let u = p * TOTAL - LEAD
-  if (u < 0) return { s: 0, ph: 0, v: 0 }
-  for (let s = 0; s < 4; s++) {
-    if (u < ASM) return { s, ph: 0, v: u / ASM }
-    u -= ASM
-    if (s === 3 || u < HOLD) return { s, ph: 1, v: 0 }
-    u -= HOLD
-    if (u < SCAT) return { s, ph: 2, v: u / SCAT }
-    u -= SCAT
+  let u = p * TOTAL
+  for (const seg of PLAN) {
+    if (u < seg.len) return { s: seg.s, ph: seg.ph, v: u / seg.len }
+    u -= seg.len
   }
-  return { s: 3, ph: 1, v: 0 }
+  return { s: FIGURES - 1, ph: 1, v: 0 }
 }
+
+// Сборка логотипа при открытии страницы, секунды
+const INTRO = 2.6
 
 // Цвета свободных точек — из палитры сайта (фиолетовый, бирюзовый, розовый) плюс белый
 const PALETTE = [[124, 92, 255], [34, 211, 238], [255, 79, 163], [160, 140, 255], [120, 230, 245], [243, 243, 248], [255, 255, 255]]
@@ -357,7 +420,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
   const N = M + N_STAR
   const D = 4.6
 
-  const SHAPES = [rocket(M), astronaut(M), iss(M), earth(M)]
+  const SHAPES = [logo(M), rocket(M), astronaut(M), iss(M), earth(M)]
 
   const CX = new Float32Array(N), CY = new Float32Array(N), CZ = new Float32Array(N)
   const VX = new Float32Array(N), VY = new Float32Array(N), VZ = new Float32Array(N)
@@ -406,6 +469,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
   let Ps = progress()
   let last = performance.now()
   let raf = 0
+  let t0 = -1 // время первого кадра — от него идёт сборка логотипа
 
   const frame = (now) => {
     raf = requestAnimationFrame(frame)
@@ -426,6 +490,11 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
     const drift = reduced ? 0 : 1
     const cyS = H * 0.5
     const spin = t * (reduced ? 0.05 : 0.3)
+    if (t0 < 0) t0 = t
+    const intro = reduced ? 1 : clamp01((t - t0) / INTRO)
+    // логотип покачивается, но остаётся развёрнут к зрителю
+    const sway = (reduced ? 0 : Math.sin(t * 0.6) * 0.32) + mx * 0.3
+    const cw = Math.cos(sway), sw = Math.sin(sway)
 
     let sumK = 0, flameK = 0, nFlame = 0
 
@@ -450,6 +519,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
           const e = ease(clamp01((tl.v * (DMAX + DUR) - d) / DUR))
           k = tl.ph === 0 ? e : 1 - e
         }
+        if (tl.s === 0 && intro < 1) k = Math.min(k, ease(clamp01((intro * (DMAX + DUR) - d) / DUR)))
         sumK += k
         kind = S.KD[i]
         if (kind === 2) { nFlame++; flameK += k }
@@ -469,7 +539,12 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
             tx *= fit; ty *= fit; tz *= fit
           } else {
             tx = S.TX[i]; ty = S.TY[i]; tz = S.TZ[i]
-            if (kind >= 4) {
+            if (kind === 7) {
+              const x1 = tx * cw + tz * sw, z1 = -tx * sw + tz * cw
+              tx = x1 * cY + z1 * sY; tz = -x1 * sY + z1 * cY
+              const n1 = nx * cw + nz * sw, m1 = -nx * sw + nz * cw
+              nx = n1 * cY + m1 * sY; nz = -n1 * sY + m1 * cY
+            } else if (kind >= 4) {
               // Земля вращается вокруг своей наклонённой оси, независимо от облёта камеры
               const al = kind === 5 ? spin * 1.12 : spin, ca = Math.cos(al), sa = Math.sin(al)
               let x1 = tx * ca + tz * sa, z1 = -tx * sa + tz * ca
@@ -492,6 +567,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
             let shade
             if (kind === 0) shade = 0.24 + 0.76 * dp + Math.pow(dp, 14) * 0.5
             else if (kind === 1) shade = 0.3 + 0.7 * Math.abs(dot)
+            else if (kind === 7) shade = 0.7 + 0.3 * Math.abs(dot) + Math.pow(dp, 18) * 0.35
             else if (kind === 6) shade = 0.18 + 0.82 * dp + Math.pow(dp, 24) * 0.7
             else if (kind === 5) shade = 0.16 + 0.84 * dp
             else shade = 0.18 + 0.82 * dp
@@ -528,7 +604,7 @@ export function createParticleScene(canvas, { progress, reduced = false, dim = 0
 
     const meanK = sumK / M
 
-    if (tl.s === 3 && meanK > 0.01) {
+    if (tl.s === FIGURES - 1 && meanK > 0.01) {
       const R = (fit * F) / D
       const halo = ctx.createRadialGradient(centerX, cyS, R * 0.9, centerX, cyS, R * 1.28)
       halo.addColorStop(0, 'rgba(80,160,255,0)')
