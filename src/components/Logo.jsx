@@ -8,8 +8,9 @@ export default function Logo({ className = '' }) {
     <svg className={`logo__emblem ${className}`} viewBox="40 56 400 400" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={ring} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--accent)" />
-          <stop offset="1" stopColor="var(--accent-2)" />
+          {/* --ring-a/--ring-b задаёт Header.jsx по прокрутке */}
+          <stop offset="0" style={{ stopColor: 'var(--ring-a, var(--accent))' }} />
+          <stop offset="1" style={{ stopColor: 'var(--ring-b, var(--accent-2))' }} />
         </linearGradient>
       </defs>
       <path

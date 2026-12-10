@@ -4,6 +4,23 @@ import { useLang } from '../i18n/index.jsx'
 import LangSwitcher from './LangSwitcher.jsx'
 import Logo from './Logo.jsx'
 
+// Фирменная палитра по кругу: фиолетовый → бирюзовый → розовый → снова фиолетовый
+const RING = [
+  [124, 92, 255],
+  [34, 211, 238],
+  [255, 79, 163],
+]
+// Цвет кольца для доли прокрутки t (берётся по модулю 1, переходы плавные)
+function ringColor(t) {
+  const x = (((t % 1) + 1) % 1) * RING.length
+  const i = Math.floor(x)
+  const a = RING[i]
+  const b = RING[(i + 1) % RING.length]
+  const f = x - i
+  const k = f * f * (3 - 2 * f)
+  return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(' ')})`
+}
+
 export default function Header() {
   const { t } = useLang()
   const [open, setOpen] = useState(false)
@@ -20,7 +37,12 @@ export default function Header() {
       setScrolled(y > 20)
       // доля прокрученной страницы — для полосы прогресса под шапкой
       const max = document.documentElement.scrollHeight - window.innerHeight
-      document.documentElement.style.setProperty('--progress', (max > 0 ? Math.min(y / max, 1) : 0).toFixed(4))
+      const p = max > 0 ? Math.min(y / max, 1) : 0
+      const root = document.documentElement.style
+      root.setProperty('--progress', p.toFixed(4))
+      // цвета кольца логотипа плывут по фирменной палитре вместе с прокруткой
+      root.setProperty('--ring-a', ringColor(p))
+      root.setProperty('--ring-b', ringColor(p + 1 / 3))
       // Активен последний раздел, чей верх поднялся выше линии на трети экрана.
       // У самого низа страницы — последний пункт (контакты могут не дотянуться до линии).
       const line = y + window.innerHeight * 0.35
