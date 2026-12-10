@@ -200,15 +200,14 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: 18px;
   white-space: nowrap;
 }
-.logo__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--gradient);
-  font-size: 16px;
+.logo__emblem {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  color: var(--text);
+  transition: transform 0.4s var(--ease);
 }
+.logo:hover .logo__emblem { transform: rotate(-8deg); }
 
 /* полоса прочитанного под шапкой — фирменный градиент */
 .header__progress {
@@ -375,7 +374,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 420px) {
   .logo { font-size: 16px; gap: 8px; }
-  .logo__mark { width: 30px; height: 30px; }
+  .logo__emblem { width: 34px; height: 34px; }
   .header__tools { gap: 8px; }
   .lang a { min-width: 34px; padding: 0 4px; }
 }
@@ -940,8 +939,11 @@ button, input, textarea { font: inherit; color: inherit; }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
 }
+.footer__brand { display: flex; align-items: center; gap: 10px; margin: 0; }
+.footer__brand .logo__emblem { width: 28px; height: 28px; color: var(--text); }
 .footer a:hover { color: var(--text); }
 
 /* ───────── FAQ ───────── */

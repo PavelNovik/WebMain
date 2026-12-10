@@ -2,7 +2,6 @@
 
 export const studio = {
   name: 'N314 Studio',
-  logoMark: 'N',
   // Боевой адрес сайта — нужен для canonical, sitemap, hreflang и разметки Schema.org.
   // Поменяйте здесь, когда появится свой домен (или задайте SITE_URL в Vercel).
   siteUrl: __SITE_URL__ || 'https://n314-studio.vercel.app',

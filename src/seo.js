@@ -15,6 +15,8 @@ export function jsonLd(lang) {
         '@type': 'ProfessionalService',
         '@id': orgId,
         name: studio.name,
+        logo: abs('/android-chrome-512x512.png'),
+        image: abs('/og-image.png'),
         url: abs('/'),
         email: studio.email,
         telephone: studio.phone,
@@ -100,12 +102,17 @@ function headTags(lang) {
     ['meta', { property: 'og:description', content: t.meta.description }],
     ['meta', { property: 'og:url', content: url }],
     ['meta', { property: 'og:locale', content: t.locale }],
+    ['meta', { property: 'og:image', content: abs('/og-image.png') }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: studio.name }],
     ...languages
       .filter((l) => l !== lang)
       .map((l) => ['meta', { property: 'og:locale:alternate', content: dictionaries[l].locale }]),
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: t.meta.title }],
     ['meta', { name: 'twitter:description', content: t.meta.description }],
+    ['meta', { name: 'twitter:image', content: abs('/og-image.png') }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd(lang)).replace(/</g, '\\u003c')],
   ]
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Исходник картинки для соцсетей (public/og-image.png, 1200×630).
+     Пересобрать: msedge --headless --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image.png scripts/og/og-image.html -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&family=Unbounded:wght@700&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#07070d;color:#f3f3f8;font-family:Manrope,sans-serif}
+  .bg{position:absolute;inset:0;background:
+    radial-gradient(600px 420px at 85% 20%,rgba(124,92,255,.35),transparent 70%),
+    radial-gradient(520px 380px at 70% 95%,rgba(34,211,238,.22),transparent 70%),
+    radial-gradient(400px 300px at 5% 100%,rgba(255,79,163,.14),transparent 70%)}
+  .stars{position:absolute;inset:0}
+  .wrap{position:relative;display:flex;align-items:center;gap:64px;height:100%;padding:0 96px}
+  svg.e{width:330px;height:330px;flex:none;filter:drop-shadow(0 0 40px rgba(34,211,238,.25))}
+  h1{font-family:Unbounded,sans-serif;font-size:76px;line-height:1;margin:0 0 22px;letter-spacing:-1px}
+  .sub{font-size:34px;font-weight:500;color:#c9c9dc;margin:0 0 34px}
+  .tag{font-size:20px;font-weight:800;letter-spacing:8px;color:#22d3ee}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#7c5cff,#22d3ee 70%,#ff4fa3)}
+</style></head><body>
+<div class="bg"></div><canvas class="stars" width="1200" height="630"></canvas>
+<div class="wrap">
+  <svg class="e" viewBox="40 56 400 400">
+    <defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <path d="M 406.7 178.2 A 184 184 0 1 0 406.7 333.8" fill="none" stroke="url(#r)" stroke-width="26"/>
+    <path d="M 146 334 V 178 H 176 L 266 290 V 178 H 296 V 334 H 266 L 176 222 V 334 Z" fill="#fff"/>
+    <text x="318" y="276" fill="#fff" font-weight="800" font-size="62" font-family="Manrope">3.14</text>
+  </svg>
+  <div>
+    <h1>N314 Studio</h1>
+    <p class="sub">Web &amp; Browser Apps</p>
+    <div class="tag">CODE • DESIGN • PEOPLE</div>
+  </div>
+</div>
+<div class="bar"></div>
+<script>
+  // детерминированное звёздное поле в цветах сайта
+  const c=document.querySelector('.stars').getContext('2d');let s=314;const r=()=>(s=(s*16807)%2147483647)/2147483647
+  const col=['#7c5cff','#22d3ee','#ff4fa3','#ffffff'];for(let i=0;i<260;i++){c.globalAlpha=.25+r()*.6;c.fillStyle=col[(r()*4)|0];c.beginPath();c.arc(r()*1200,r()*630,.6+r()*1.8,0,7);c.fill()}
+</script>
+</body></html>

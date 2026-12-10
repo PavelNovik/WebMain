@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" width="600" height="620">
+  <!-- Emblem -->
+  <g transform="translate(44, 10)">
+    <path d="M 406.7 178.2 A 184 184 0 1 0 406.7 333.8"
+          fill="none" stroke="#141414" stroke-width="24" stroke-linecap="butt"/>
+    <path d="M 146 334 V 178 H 176 L 266 290 V 178 H 296 V 334 H 266 L 176 222 V 334 Z"
+          fill="#141414"/>
+    <text x="322" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          font-weight="700" font-size="54" letter-spacing="-1" fill="#141414">3.14</text>
+  </g>
+  <!-- Title -->
+  <text x="300" y="518" text-anchor="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-weight="700" font-size="54" letter-spacing="-0.5" fill="#141414">N3.14 Studio</text>
+  <!-- Subtitle -->
+  <text x="300" y="568" text-anchor="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-weight="500" font-size="20" letter-spacing="6" fill="#555555">CODE  &#8226;  DESIGN  &#8226;  PEOPLE</text>
+</svg>

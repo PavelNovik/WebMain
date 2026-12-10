@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320">
+  <!-- Emblem scaled to fit 320 height -->
+  <g transform="translate(10, -24) scale(0.72)">
+    <path d="M 406.7 178.2 A 184 184 0 1 0 406.7 333.8"
+          fill="none" stroke="#141414" stroke-width="26" stroke-linecap="butt"/>
+    <path d="M 146 334 V 178 H 176 L 266 290 V 178 H 296 V 334 H 266 L 176 222 V 334 Z"
+          fill="#141414"/>
+    <text x="322" y="274" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+          font-weight="700" font-size="54" letter-spacing="-1" fill="#141414">3.14</text>
+  </g>
+  <!-- Text block -->
+  <text x="380" y="152"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-weight="700" font-size="64" letter-spacing="-1" fill="#141414">N314 Studio</text>
+  <text x="382" y="204"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-weight="400" font-size="30" fill="#2A2A2A">Web &amp; Browser Apps</text>
+  <text x="382" y="246"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-weight="500" font-size="18" letter-spacing="5" fill="#666666">CODE  &#8226;  DESIGN  &#8226;  PEOPLE</text>
+</svg>
